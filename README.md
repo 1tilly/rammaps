@@ -32,6 +32,12 @@ See `CONTRIBUTING.md` for the practical details.
 
 Only entries that were checked against our own emulator captures are included as confirmed; see `docs/schema.md` for what the status means. Maps are partial: they cover what a companion app needed, not whole games.
 
+### Golden Sun (USA): what the map covers
+
+`maps/gba/golden-sun-usa.json` covers the party and unit record (stats, Djinn, Psynergy slots, class), the ROM tables for abilities, classes, class types, characters, Djinn, rooms and shops, the story flags, the encounter state, and the per-room door/NPC/talk tables with the overlay region they are unpacked into. Entries added from code reading and two real RAM dumps carry a per-entry `how`; those that could not yet be tested against a case that could fail are marked `unconfirmed` (for example base Atk/Def, the standby Djinn set mask, and the door slots other than warps).
+
+Reading conventions: values are little-endian; addresses named `0x08xxxxxx` are bus addresses, while `rom_tables` use file offsets. The full derivation notes, with what was and was not checked, are in `sources.method` inside the map.
+
 ### Planned (no files or data yet)
 
 - Golden Sun: The Lost Age (GS2, GBA)
