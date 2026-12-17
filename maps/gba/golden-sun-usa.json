@@ -28,6 +28,16 @@
    "name": "oam",
    "start": "0x07000000",
    "size": "0x400"
+  },
+  {
+   "name": "room_overlay",
+   "start": "0x02008000",
+   "size": "0x8000"
+  },
+  {
+   "name": "cell_grid",
+   "start": "0x02010000",
+   "size": "0x10000"
   }
  ],
  "pointers": {
@@ -52,7 +62,10 @@
   },
   "scene": {
    "type": "s16",
-   "at": "0x02000400"
+   "at": "0x02000400",
+   "how": [
+    "capture"
+   ]
   },
   "encounter_steps": {
    "type": "s32",
@@ -101,6 +114,50 @@
   "rng_field": {
    "type": "u32",
    "at": "0x03001CB4"
+  },
+  "cell_grid": {
+   "type": "u32",
+   "at": "0x02010000",
+   "count": 16384,
+   "how": [
+    "capture",
+    "code"
+   ]
+  },
+  "overlay_warp_fn": {
+   "type": "u32",
+   "at": "0x02008014",
+   "how": [
+    "capture",
+    "code"
+   ]
+  },
+  "overlay_entrance_fn": {
+   "type": "u32",
+   "at": "0x0200800C",
+   "status": "unconfirmed",
+   "how": [
+    "capture",
+    "code"
+   ]
+  },
+  "overlay_npc_fn": {
+   "type": "u32",
+   "at": "0x0200801C",
+   "status": "unconfirmed",
+   "how": [
+    "capture",
+    "code"
+   ]
+  },
+  "overlay_talk_fn": {
+   "type": "u32",
+   "at": "0x02008024",
+   "status": "unconfirmed",
+   "how": [
+    "capture",
+    "code"
+   ]
   }
  },
  "structs": {
@@ -115,6 +172,87 @@
     "level": {
      "type": "u8",
      "off": "0x0F"
+    },
+    "base_hp_max": {
+     "type": "s16",
+     "off": "0x10",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "base_pp_max": {
+     "type": "s16",
+     "off": "0x12",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "hp_ratio": {
+     "type": "s16",
+     "off": "0x14",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "pp_ratio": {
+     "type": "s16",
+     "off": "0x16",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "base_atk": {
+     "type": "u16",
+     "off": "0x18",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "base_def": {
+     "type": "u16",
+     "off": "0x1A",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "base_agi": {
+     "type": "u16",
+     "off": "0x1C",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "base_luck": {
+     "type": "u8",
+     "off": "0x1E",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "turns_nibble": {
+     "type": "u8",
+     "off": "0x1F",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "base_elements": {
+     "type": "s16",
+     "off": "0x24",
+     "count": 8,
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
     },
     "hp_max": {
      "type": "u16",
@@ -132,18 +270,198 @@
      "type": "u16",
      "off": "0x3A"
     },
-    "exp": {
-     "type": "u32",
-     "off": "0x124"
+    "atk": {
+     "type": "u16",
+     "off": "0x3C",
+     "how": [
+      "capture"
+     ]
+    },
+    "def": {
+     "type": "u16",
+     "off": "0x3E",
+     "how": [
+      "capture"
+     ]
+    },
+    "agi": {
+     "type": "u16",
+     "off": "0x40",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "luck": {
+     "type": "u8",
+     "off": "0x42",
+     "how": [
+      "capture",
+      "code"
+     ]
     },
     "elements": {
      "type": "s16",
      "off": "0x48",
      "count": 8
     },
+    "psynergy_slots": {
+     "type": "u32",
+     "off": "0x58",
+     "count": 32,
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "items": {
+     "type": "u16",
+     "off": "0xD8",
+     "count": 15,
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "djinn_owned_mask": {
+     "type": "u32",
+     "off": "0xF8",
+     "count": 4,
+     "status": "unconfirmed",
+     "how": [
+      "capture"
+     ]
+    },
+    "djinn_set_mask": {
+     "type": "u32",
+     "off": "0x108",
+     "count": 4,
+     "status": "unconfirmed",
+     "how": [
+      "capture",
+      "code"
+     ]
+    },
+    "djinn_owned_count": {
+     "type": "u8",
+     "off": "0x118",
+     "count": 4,
+     "status": "unconfirmed",
+     "how": [
+      "capture"
+     ]
+    },
+    "djinn_set_count": {
+     "type": "u8",
+     "off": "0x11C",
+     "count": 4,
+     "status": "unconfirmed",
+     "how": [
+      "code",
+      "capture"
+     ]
+    },
+    "exp": {
+     "type": "u32",
+     "off": "0x124"
+    },
+    "char_id": {
+     "type": "u8",
+     "off": "0x128",
+     "how": [
+      "code",
+      "capture"
+     ]
+    },
     "class": {
      "type": "u8",
-     "off": "0x128"
+     "off": "0x129",
+     "how": [
+      "code",
+      "capture"
+     ]
+    }
+   }
+  },
+  "overlay_npc": {
+   "size": "0x18",
+   "fields": {
+    "sprite": {
+     "type": "u16",
+     "off": "0x00",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "x": {
+     "type": "s32",
+     "off": "0x08",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "z": {
+     "type": "s32",
+     "off": "0x0C",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "y": {
+     "type": "s32",
+     "off": "0x10",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "facing": {
+     "type": "u32",
+     "off": "0x14",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    }
+   }
+  },
+  "overlay_talk": {
+   "size": "0xC",
+   "fields": {
+    "kind": {
+     "type": "u32",
+     "off": "0x0",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "npc_id": {
+     "type": "u16",
+     "off": "0x4",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "flag": {
+     "type": "u16",
+     "off": "0x6",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
+    },
+    "text_or_script": {
+     "type": "u32",
+     "off": "0x8",
+     "status": "unconfirmed",
+     "how": [
+      "code"
+     ]
     }
    }
   }
@@ -160,7 +478,10 @@
     "ptr": "battle_work",
     "off": "0x82C"
    },
-   "count": 6
+   "count": 6,
+   "how": [
+    "capture"
+   ]
   }
  },
  "flags": {
@@ -177,10 +498,73 @@
    "table": "0x7B6A8",
    "stride": 44,
    "count": 269
+  },
+  "abilities": {
+   "addr": "0x7EE58",
+   "count": 520,
+   "stride": 16,
+   "how": [
+    "code",
+    "capture"
+   ]
+  },
+  "classes": {
+   "addr": "0x84B1C",
+   "count": 203,
+   "stride": 84,
+   "how": [
+    "code",
+    "capture"
+   ]
+  },
+  "class_types": {
+   "addr": "0x88DB8",
+   "count": 16,
+   "stride": 4,
+   "how": [
+    "code",
+    "capture"
+   ]
+  },
+  "characters": {
+   "addr": "0x844EC",
+   "count": 8,
+   "stride": 180,
+   "status": "unconfirmed",
+   "how": [
+    "code"
+   ]
+  },
+  "djinn": {
+   "addr": "0x8926C",
+   "count": 80,
+   "stride": 12,
+   "how": [
+    "code",
+    "capture"
+   ]
+  },
+  "rooms": {
+   "addr": "0x9F1A8",
+   "count": 201,
+   "stride": 8,
+   "how": [
+    "code",
+    "capture"
+   ]
+  },
+  "shops": {
+   "addr": "0xB41AC",
+   "count": 35,
+   "stride": 66,
+   "status": "unconfirmed",
+   "how": [
+    "code"
+   ]
   }
  },
  "sources": {
-  "method": "Addresses were located or checked by the maintainers with emulator RAM captures, perturbation tests and reading the game's own code on a legitimately owned ROM.",
+  "method": "Addresses were located or checked by the maintainers with emulator RAM captures, perturbation tests and reading the game's own code on a legitimately owned ROM. Added 2026-11-12 from two read-only code-reading passes cross-checked against two real RAM dumps (party detail, doors) and an on-device run (enemy records). Conventions (little-endian): class id is u8 at unit +0x129; +0x128 is the character id, not the class. This corrects an earlier version of this map that placed the class at +0x128; +0x129 was checked on party units only and enemy records were not rechecked. Stats: stat = (base + sum of bonuses of set Djinn) * class multiplier / 10, rounded down; Atk and Def then add equipment (equipment share not traced). Matched HP, PP, Agi and Luck for 4 of 4 characters in 2 dumps. Psynergy slot value (listed as u32; only its low 16 bits were examined): its low 14 bits are the ability id (below 520); bit 0x8000 marks a class-granted slot; bit 0x4000 is cleared on class change and is unverified. Djinn tables are indexed element*20 + n, 12-byte records, signed byte bonuses HP, PP, Atk, Def, Agi, Luck at +4; bonuses apply to bits set in the set mask. Standby handling of the set mask is unverified: owned and set masks were equal in both dumps. Class record (0x54 bytes): +0 type, +4 four required elemental levels, +8 six percent multipliers HP, PP, Atk, Def, Agi, Luck (x10), +0x10 sixteen (ability id, level) pairs of 4 bytes; +0x50 is unconfirmed. Class choice: elemental level e = setCount[e]*10 + character base[e] (character record +0x92); pick the primary element (highest, ties to the lower index) and a secondary if its value is above 9, look up the type in the class_types table at index primary*4+secondary, scan class ids 202 down to 0 and take the first of that type whose requirements are met (0 if none). Story flag byte 0x02000044 bit 0 forces three story classes. A maintainers' reimplementation of this class choice reproduced the current class of 4 of 4 characters; its what-if previews with one more or fewer set Djinn are medium confidence until checked on device. Ability record (16 bytes): +0 target (0 field, 1 enemies, 2 allies, 4 self; high confidence), +1 flags (medium), +2 element (0 Venus, 1 Mercury, 2 Mars, 3 Jupiter, 4 none), +8 range (medium), +9 PP cost, +0xA u16 power, +0xC u16 field-Psynergy index. Addresses below named 0x08xxxxxx are bus addresses; rom_tables use file offsets. Doors: the room's code overlay is unpacked to 0x02008000 and starts with stubs; the word at 0x02008000+8k+4 is the function for slot k (1 entrances, 2 warps, 3 NPCs, 4 talk events). Only slot 2 was exercised; the others are unconfirmed. Warp word (u32): room = v & 0xFFF, entrance = (v>>12) & 0xF, flags = (v>>16) & 0xF (meaning unknown), event = (v>>20) & 0xFF; the list is sections headed by the source room and ends with word 0x1FF; some rooms have several sections. Door cell: event id = (cell_grid[y*128+x] >> 16) & 0xFF; 0 is none, 0xFF is something else, only ids present in the warp list are doors. Room id is the scene value. Checked on two dumps (rooms 30 and 31, symmetric lists). Room table record (8 bytes): u16 overlay asset, u8 location id, u8 kind, u16 map asset, u16 0; asset numbers resolve through the game's asset table (not mapped here). Shop record 66 bytes, type s16 at +0x40 (0 item, 1 weapon, 2 armor). Inn, shop and sanctum entry stubs are at module 0x080B0019, 0x080B0009 and 0x080B0011; inferred from call sites and data, not run in a debugger. Enemies: confirmed on device that battle_work+0x82C holds six unit records with name, level, HP and resistance valid; enemy power is not confirmed. Entries marked unconfirmed without a stated test: base_elements and shops (code reading only), djinn_set_count (owned and set masks were equal in both dumps, so set count cannot be told from owned count). Not checked: other regions, rooms above 200, flags nibble of warp words, equipment share of Atk and Def, character table count.",
   "acknowledgements": [
    {
     "name": "PascalPixel/alchemy, Coaltergeist/goldensun-decomp, kaptanultros/GoldenSun_GSTLA_StatDisplay",
